@@ -1,0 +1,513 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1. Create `server/package.json` with `express` and `cors` as dependencies and `\"main\": \"index.js\"`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134187
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704144991
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704170077
+      }
+    ],
+    "1.2. Install server dependencies by running `npm install` inside `server/`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134260
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704175619
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704233959
+      }
+    ],
+    "1.3. Create `server/index.js` with Express app, `cors` middleware restricted to `http://localhost:5173`, `express.json()` middleware, and server listening on port 3001": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134350
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704240372
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704273033
+      }
+    ],
+    "1.4. Add a 404 catch-all route that returns `{ \"error\": \"Not found\" }` with HTTP 404": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134420
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704278172
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704319023
+      }
+    ],
+    "2.1. Declare the `games` array and an auto-increment `nextId` counter at module scope in `server/index.js`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134474
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704291854
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704322582
+      }
+    ],
+    "2.2. Implement request validation in `POST /api/games`: return HTTP 400 + JSON error when `outcome` is missing, when `moves` is missing, or when `outcome` is not one of `\"X\"`, `\"O\"`, `\"draw\"`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134527
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704331985
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704371173
+      }
+    ],
+    "2.3. On valid request, build the Game Result object (assign `id`, set `timestamp` to `new Date().toISOString()`, copy `outcome`, set `players: [\"X\",\"O\"]`, copy `moves`), push to `games`, and respond HTTP 201 with the stored record": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134610
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704351561
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704374492
+      }
+    ],
+    "3.1. Implement `GET /api/games`: return `[...games].reverse()` as a JSON array with HTTP 200": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134669
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704379378
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704476583
+      }
+    ],
+    "3.2. Implement `GET /api/leaderboard`: iterate `games`, aggregate wins/losses/draws per player, and return a two-entry array for `\"X\"` and `\"O\"` with HTTP 200; default all counts to zero when no games are stored": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134726
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704413318
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704480256
+      }
+    ],
+    "4.1. Create `src/api/gameApi.ts` with exported types `Outcome`, `Move`, `GameResult`, and `LeaderboardEntry`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134819
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704307284
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704325768
+      }
+    ],
+    "4.2. Add `postGame(outcome, moves)` async function to `src/api/gameApi.ts` that POSTs to `http://localhost:3001/api/games` and returns the parsed `GameResult`; throws on non-2xx responses": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134880
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704429266
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704483953
+      }
+    ],
+    "4.3. Add `getLeaderboard()` async function to `src/api/gameApi.ts` that GETs `/api/leaderboard` and returns `LeaderboardEntry[]`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134938
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704463964
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704487813
+      }
+    ],
+    "4.4. Add `getGames()` async function to `src/api/gameApi.ts` that GETs `/api/games` and returns `GameResult[]`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704134990
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704491626
+      }
+    ],
+    "5.1. Create `src/hooks/useGameApi.ts`; initialise `leaderboard`, `history`, and `apiError` state; on mount fetch both `getLeaderboard()` and `getGames()` in parallel and populate state, setting `apiError` on failure": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135044
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704500894
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704581908
+      }
+    ],
+    "5.2. Implement `saveGame(outcome, moves)` inside the hook: call `postGame`, then on success call `getLeaderboard()` and `getGames()` to refresh state; on any error set `apiError` without throwing": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135092
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704585014
+      }
+    ],
+    "5.3. Return `{ leaderboard, history, apiError, saveGame }` from the hook": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135141
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704588143
+      }
+    ],
+    "6.1. Add `moves` state (`useState<Move[]>([])`) to `App.tsx`; in `handleClick` append `{ player, cellIndex: index, moveNumber: moves.length + 1 }` before updating `board`; in `handleReset` reset `moves` to `[]`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135207
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704598156
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704758419
+      }
+    ],
+    "6.2. Add a `submitted` ref (`useRef(false)`) and a `useEffect` that fires when `winner` or `isDraw` becomes truthy: if `!submitted.current`, set it to `true` and call `saveGame(winner ?? 'draw', moves)`; reset `submitted.current = false` inside `handleReset`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135290
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704762783
+      }
+    ],
+    "6.3. Render the `apiError` string as a non-blocking dismissible notice above the board when `apiError` is non-null; include a close button that clears the error display": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135344
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704766777
+      }
+    ],
+    "6.4. Render `<Leaderboard entries={leaderboard} error={apiError} />` and `<GameHistory games={history} error={apiError} />` below the reset button in `App.tsx`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135412
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704770694
+      }
+    ],
+    "7.1. Create `src/components/Leaderboard.tsx`; accept props `entries: LeaderboardEntry[]` and `error: string | null`; render a panel with heading \"Leaderboard\"": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135480
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704638006
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704774320
+      }
+    ],
+    "7.2. Render a table with columns Player · Wins · Losses · Draws; colour the Player cell neon-pink (`#ff4fa3`) for X and neon-cyan (`#00e5ff`) for O": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135545
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704778298
+      }
+    ],
+    "7.3. When `error` is non-null, render \"Could not load leaderboard\" in place of the table": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135593
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704782339
+      }
+    ],
+    "8.1. Create `src/components/GameHistory.tsx`; accept props `games: GameResult[]` and `error: string | null`; render a panel with heading \"Recent Games\"": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135638
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704688478
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704786202
+      }
+    ],
+    "8.2. Render up to 10 rows from `games` (already newest-first); each row shows a colour-coded outcome badge (pink = X wins, cyan = O wins, gold = draw), `new Date(timestamp).toLocaleString()`, and `{moves.length} moves`": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135684
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704790299
+      }
+    ],
+    "8.3. When `games` is empty and `error` is null, render a \"No games played yet\" placeholder": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135730
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704794151
+      }
+    ],
+    "8.4. When `error` is non-null, render \"Could not load history\" in place of the list": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135775
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704797834
+      }
+    ],
+    "9.1. Append panel styles to `src/App.css`: `.panel` base class (dark background, neon-purple border with glow, border-radius, padding); `.panel-title` heading style consistent with `.title`; `.panel-table` and `.history-list` styles with neon-tinted borders; `.badge` classes for X (pink), O (cyan), and draw (gold) outcome indicators": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135828
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704737706
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704802326
+      }
+    ],
+    "10.1. Add a `\"dev\": \"node index.js\"` script to `server/package.json` so the server can be started with `npm run dev` from the `server/` directory": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704135893
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704809101
+      },
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704853953
+      }
+    ],
+    "1. Set up the Express server scaffold": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704319098
+      }
+    ],
+    "2. Implement the in-memory store and `POST /api/games` endpoint": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704374549
+      }
+    ],
+    "3. Implement `GET /api/games` and `GET /api/leaderboard` endpoints": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704480302
+      }
+    ],
+    "4. Add TypeScript types and fetch wrappers on the frontend": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704491673
+      }
+    ],
+    "5. Implement the `useGameApi` custom hook": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704588209
+      }
+    ],
+    "6. Extend `App.tsx` with move tracking and API integration": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704770741
+      }
+    ],
+    "7. Build the `Leaderboard` component": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704782395
+      }
+    ],
+    "8. Build the `GameHistory` component": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704797879
+      }
+    ],
+    "9. Add neon-glow panel styles": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704802375
+      }
+    ],
+    "10. Integration checkpoint — verify full flow end to end": [
+      {
+        "executionId": "8f463d53-7765-4627-b3ff-2780d8ba97e0",
+        "chatSessionId": "sess_646a2e61-0a50-4fbf-a5f2-9b9f67d47150",
+        "timestamp": 1797704854018
+      }
+    ]
+  }
+}

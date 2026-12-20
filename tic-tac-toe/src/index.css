@@ -1,0 +1,71 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Surfaces */
+  --bg:         #050510;
+  --surface:    #0a0916;
+  --surface-2:  #100e20;
+  --border:     rgba(255, 255, 255, 0.06);
+  --border-mid: rgba(255, 255, 255, 0.1);
+
+  /* Players */
+  --x:          #ff2d78;
+  --x-soft:     rgba(255, 45, 120, 0.18);
+  --x-glow:     rgba(255, 45, 120, 0.5);
+  --o:          #00e8ff;
+  --o-soft:     rgba(0, 232, 255, 0.14);
+  --o-glow:     rgba(0, 232, 255, 0.45);
+
+  /* States */
+  --draw:       #f0b429;
+  --draw-soft:  rgba(240, 180, 41, 0.14);
+  --draw-glow:  rgba(240, 180, 41, 0.4);
+  --accent:     #7c3aed;
+  --accent-soft:rgba(124, 58, 237, 0.15);
+
+  /* Grid */
+  --grid-line:  #1c1930;
+
+  /* Typography */
+  --text-1:     #f0eeff;
+  --text-2:     #8b87b8;
+  --text-3:     #3f3c5a;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+}
+
+html { font-size: 16px; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    /* Subtle X player bloom — top-left */
+    radial-gradient(ellipse 55% 40% at 15% 20%, rgba(255, 45, 120, 0.055) 0%, transparent 70%),
+    /* Subtle O player bloom — bottom-right */
+    radial-gradient(ellipse 55% 40% at 85% 80%, rgba(0, 232, 255, 0.045) 0%, transparent 70%),
+    /* Deep centre vignette */
+    radial-gradient(ellipse 90% 70% at 50% 50%, #0d0a1e 0%, var(--bg) 100%);
+  font-family: 'Oxanium', system-ui, sans-serif;
+  color: var(--text-1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1.25rem 5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Build verification after spec task",
+      "trigger": "PostTaskExec",
+      "timeout": 60,
+      "description": "Runs npm run build after each spec task completes to verify nothing is broken.",
+      "action": {
+        "type": "command",
+        "command": "cd \"c:\\Users\\hp\\Kattam zero\\tic-tac-toe\" && npm run build 2>&1"
+      }
+    }
+  ]
+}

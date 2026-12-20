@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Backend API Review",
+      "trigger": "PostFileSave",
+      "matcher": "server/.*\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the selected backend API files for code quality, REST conventions, security, input validation, error handling, and maintainability.\n\nCheck for:\n\n- Correct HTTP methods and status codes\n- Proper request validation\n- Secure authentication and authorization\n- Consistent JSON response formats\n- Centralized error handling\n- Unnecessary code duplication\n\nReport issues and recommend improvements.\n\nDo not modify any files unless explicitly asked."
+      },
+      "description": "Review backend API code for security, validation, error handling, and REST conventions.",
+      "enabled": true
+    }
+  ]
+}

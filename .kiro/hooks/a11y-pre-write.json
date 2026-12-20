@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Accessibility review before file write",
+      "trigger": "PreToolUse",
+      "matcher": "fs_write",
+      "action": {
+        "type": "agent",
+        "prompt": "Before writing this file, review the full content for accessibility issues: missing aria labels, non-semantic HTML elements used where semantic ones exist, and keyboard navigation gaps (missing tabIndex, focus management, or keyboard event handlers on interactive elements). If you find any problems, fix them in the content before proceeding with the write."
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+openapi: 3.0.3
+info:
+  title: Tic-Tac-Toe API
+  version: 1.0.0
+  description: REST API for recording and retrieving Tic-Tac-Toe game results.
+
+servers:
+  - url: http://localhost:3001
+
+paths:
+  /api/games:
+    post:
+      summary: Record a finished game
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [outcome, moves]
+              properties:
+                outcome:
+                  $ref: '#/components/schemas/Outcome'
+                moves:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Move'
+      responses:
+        '201':
+          description: Game recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+    get:
+      summary: Fetch all games
+      description: Returns all recorded games, newest first.
+      responses:
+        '200':
+          description: List of games
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GameResult'
+
+  /api/games/{id}:
+    get:
+      summary: Fetch a single game by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Game found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/leaderboard:
+    get:
+      summary: Fetch win/loss/draw counts for X and O
+      responses:
+        '200':
+          description: Leaderboard entries for both players
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeaderboardEntry'
+
+components:
+  schemas:
+    Outcome:
+      type: string
+      enum: [X, O, draw]
+      description: The result of the game — winning player or a draw.
+
+    Move:
+      type: object
+      required: [player, cellIndex, moveNumber]
+      properties:
+        player:
+          type: string
+          enum: [X, O]
+        cellIndex:
+          type: integer
+          minimum: 0
+          maximum: 8
+          description: Zero-based index of the cell on the 3×3 board.
+        moveNumber:
+          type: integer
+          minimum: 1
+
+    GameResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        outcome:
+          $ref: '#/components/schemas/Outcome'
+        players:
+          type: array
+          items:
+            type: string
+            enum: [X, O]
+          example: [X, O]
+        moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/Move'
+        timestamp:
+          type: string
+          format: date-time
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        player:
+          type: string
+          enum: [X, O]
+        wins:
+          type: integer
+        losses:
+          type: integer
+        draws:
+          type: integer
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
