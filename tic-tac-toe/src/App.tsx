@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect, memo } from 'react'
+import { useState, useRef, useEffect, memo } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import './App.css'
 import type { Move } from './api/gameApi'
@@ -30,12 +30,19 @@ const MarkO = memo(function MarkO() {
   )
 })
 
-function ModeSelector({ onSelect }: { onSelect: (m: GameMode) => void }) {
+interface ModeSelectorProps {
+  onSelect: (m: GameMode) => void
+  isGuest: boolean
+  onSignIn: () => void
+}
+
+function ModeSelector({ onSelect, isGuest, onSignIn }: ModeSelectorProps) {
   return (
     <main className="mode-wrap">
       <div className="mode-card">
         <h1 className="auth-title">X vs O</h1>
         <p className="auth-subtitle">Choose a game mode</p>
+
         <button type="button" className="mode-btn mode-btn-two"
           onClick={() => onSelect('two-player')}
           aria-label="Play Two Player mode on this device">
@@ -47,6 +54,7 @@ function ModeSelector({ onSelect }: { onSelect: (m: GameMode) => void }) {
           <span className="mode-btn-label">Two Player</span>
           <span className="mode-btn-sub">Same device, take turns</span>
         </button>
+
         <button type="button" className="mode-btn mode-btn-ai"
           onClick={() => onSelect('vs-ai')}
           aria-label="Play against the AI">
@@ -58,28 +66,44 @@ function ModeSelector({ onSelect }: { onSelect: (m: GameMode) => void }) {
           <span className="mode-btn-label">Player vs AI</span>
           <span className="mode-btn-sub">You play X — computer plays O</span>
         </button>
-        <button type="button" className="mode-btn mode-btn-online"
-          onClick={() => onSelect('online')}
-          aria-label="Play online against a random opponent">
-          <span className="mode-btn-icon">
-            <span className="title-x">X</span>
-            <span className="mode-vs">vs</span>
-            <span className="mode-online-label">?</span>
-          </span>
-          <span className="mode-btn-label">Play Online</span>
-          <span className="mode-btn-sub">Random matchmaking</span>
-        </button>
+
+        {isGuest ? (
+          <button type="button" className="mode-btn mode-btn-online mode-btn-locked"
+            onClick={onSignIn}
+            aria-label="Sign in required to play online">
+            <span className="mode-btn-icon">
+              <span className="title-x">X</span>
+              <span className="mode-vs">vs</span>
+              <span className="mode-online-label">?</span>
+            </span>
+            <span className="mode-btn-label">Play Online</span>
+            <span className="mode-btn-sub mode-btn-sub-lock">Sign in to unlock</span>
+          </button>
+        ) : (
+          <button type="button" className="mode-btn mode-btn-online"
+            onClick={() => onSelect('online')}
+            aria-label="Play online against a random opponent">
+            <span className="mode-btn-icon">
+              <span className="title-x">X</span>
+              <span className="mode-vs">vs</span>
+              <span className="mode-online-label">?</span>
+            </span>
+            <span className="mode-btn-label">Play Online</span>
+            <span className="mode-btn-sub">Random matchmaking</span>
+          </button>
+        )}
       </div>
     </main>
   )
 }
 
 export default function App() {
-  const [session, setSession] = useState<Session | null>(null)
+  const [session, setSession]   = useState<Session | null>(null)
+  const [isGuest, setIsGuest]   = useState(false)
   const [gameMode, setGameMode] = useState<GameMode | null>(null)
-  const [board, setBoard] = useState<Cell[]>(Array(9).fill(null))
-  const [isXTurn, setIsXTurn] = useState(true)
-  const [moves, setMoves] = useState<Move[]>([])
+  const [board, setBoard]       = useState<Cell[]>(Array(9).fill(null))
+  const [isXTurn, setIsXTurn]   = useState(true)
+  const [moves, setMoves]       = useState<Move[]>([])
   const [showError, setShowError] = useState(true)
   const [markKeys, setMarkKeys] = useState<number[]>(Array(9).fill(0))
   const [aiThinking, setAiThinking] = useState(false)
@@ -89,7 +113,11 @@ export default function App() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s)
+      // When a guest signs in, clear guest mode
+      if (s) setIsGuest(false)
+    })
     return () => sub.subscription.unsubscribe()
   }, [])
 
@@ -103,10 +131,13 @@ export default function App() {
 
   useEffect(() => { if (apiError) setShowError(true) }, [apiError])
 
+  // Only save games for signed-in users
   useEffect(() => {
-    if ((winner || isDraw) && !submitted.current) {
+    if ((winner || isDraw) && !submitted.current && session) {
       submitted.current = true
       saveGame(winner ?? 'draw', moves)
+    } else if ((winner || isDraw) && !submitted.current) {
+      submitted.current = true  // mark done so it doesn't retry on re-render
     }
   }, [winner, isDraw]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -147,6 +178,8 @@ export default function App() {
   }
 
   function handleChangeMode() { handleReset(); setGameMode(null) }
+  function handleGuestPlay()  { setIsGuest(true); setGameMode(null) }
+  function handleSignIn()     { setIsGuest(false); setGameMode(null) }
 
   const isAiTurn = gameMode === 'vs-ai' && !isXTurn && !isOver
   let pillText = ''
@@ -170,10 +203,20 @@ export default function App() {
   const cellDisabled = (cell: Cell) =>
     !!cell || isOver || (gameMode === 'vs-ai' && (!isXTurn || aiThinking))
 
-  if (!session) return <Auth />
-  if (!gameMode) return <ModeSelector onSelect={(m) => { handleReset(); setGameMode(m) }} />
+  // Auth gate — bypassed for guests
+  if (!session && !isGuest) return <Auth onGuest={handleGuestPlay} />
 
-  if (gameMode === 'online') {
+  // Mode selector — online button locked for guests
+  if (!gameMode) return (
+    <ModeSelector
+      onSelect={(m) => { handleReset(); setGameMode(m) }}
+      isGuest={isGuest}
+      onSignIn={handleSignIn}
+    />
+  )
+
+  // Online mode requires a real session
+  if (gameMode === 'online' && session) {
     return (
       <OnlineGame
         userId={session.user.id}
@@ -184,6 +227,12 @@ export default function App() {
         apiError={apiError}
       />
     )
+  }
+
+  // Fallback: if somehow online was selected as guest, redirect to mode selector
+  if (gameMode === 'online') {
+    handleChangeMode()
+    return null
   }
 
   return (
@@ -203,13 +252,29 @@ export default function App() {
           {pillText}
         </div>
       </header>
+
+      {/* Account bar — different for guest vs signed-in */}
       <div className="account-bar">
-        <span className="account-email">{session.user.email}</span>
-        <button type="button" className="signout-btn"
-          onClick={() => supabase.auth.signOut()}
-          aria-label="Sign out of your account">Sign out</button>
+        {isGuest ? (
+          <>
+            <span className="account-email guest-label">Playing as Guest</span>
+            <button type="button" className="signout-btn"
+              onClick={handleSignIn}
+              aria-label="Sign in to save your scores and play online">
+              Sign in
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="account-email">{session?.user.email}</span>
+            <button type="button" className="signout-btn"
+              onClick={() => supabase.auth.signOut()}
+              aria-label="Sign out of your account">Sign out</button>
+          </>
+        )}
       </div>
-      {apiError && showError && (
+
+      {apiError && showError && !isGuest && (
         <div className="error-area">
           <div className="api-error" role="alert">
             {apiError}
@@ -218,6 +283,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       <div className="game-col">
         <div className={'board-wrap ' + rimClass}>
           <div className="board" role="group" aria-label="Game board" aria-busy={aiThinking}>
@@ -246,10 +312,14 @@ export default function App() {
           <button type="button" className="mode-change-btn" onClick={handleChangeMode}>Change mode</button>
         </div>
       </div>
-      <div className="stats-col">
-        <Leaderboard entries={leaderboard} error={apiError} />
-        <GameHistory games={history} error={apiError} />
-      </div>
+
+      {/* Stats column only for signed-in users */}
+      {!isGuest && (
+        <div className="stats-col">
+          <Leaderboard entries={leaderboard} error={apiError} />
+          <GameHistory games={history} error={apiError} />
+        </div>
+      )}
     </div>
   )
 }
