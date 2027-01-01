@@ -10,6 +10,7 @@
   grid-template-columns: 1fr;
   grid-template-areas:
     "header"
+    "account"
     "error"
     "game"
     "stats";
@@ -19,9 +20,10 @@
 @media (min-width: 900px) {
   .app {
     grid-template-columns: 380px 1fr;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "header header"
+      "account account"
       "error  error"
       "game   stats";
     column-gap: 3.5rem;
@@ -240,29 +242,30 @@
   pointer-events: none;
   z-index: 1;
   background:
+    /* Line positions in % so they track the board at any cell size. */
     linear-gradient(90deg,
-      transparent calc(112px - 1px),
-      var(--grid-line) calc(112px - 1px),
-      var(--grid-line) calc(112px + 1px),
-      transparent calc(112px + 1px)
+      transparent calc(33.333% - 1px),
+      var(--grid-line) calc(33.333% - 1px),
+      var(--grid-line) calc(33.333% + 1px),
+      transparent calc(33.333% + 1px)
     ),
     linear-gradient(90deg,
-      transparent calc(224px - 1px),
-      var(--grid-line) calc(224px - 1px),
-      var(--grid-line) calc(224px + 1px),
-      transparent calc(224px + 1px)
+      transparent calc(66.667% - 1px),
+      var(--grid-line) calc(66.667% - 1px),
+      var(--grid-line) calc(66.667% + 1px),
+      transparent calc(66.667% + 1px)
     ),
     linear-gradient(180deg,
-      transparent calc(112px - 1px),
-      var(--grid-line) calc(112px - 1px),
-      var(--grid-line) calc(112px + 1px),
-      transparent calc(112px + 1px)
+      transparent calc(33.333% - 1px),
+      var(--grid-line) calc(33.333% - 1px),
+      var(--grid-line) calc(33.333% + 1px),
+      transparent calc(33.333% + 1px)
     ),
     linear-gradient(180deg,
-      transparent calc(224px - 1px),
-      var(--grid-line) calc(224px - 1px),
-      var(--grid-line) calc(224px + 1px),
-      transparent calc(224px + 1px)
+      transparent calc(66.667% - 1px),
+      var(--grid-line) calc(66.667% - 1px),
+      var(--grid-line) calc(66.667% + 1px),
+      transparent calc(66.667% + 1px)
     );
   border-radius: 2px;
 }
@@ -367,6 +370,22 @@
 }
 @keyframes pulse-o {
   to { filter: drop-shadow(0 0 14px var(--o)) drop-shadow(0 0 28px var(--o-glow)); }
+}
+
+/* ── Move counter ───────────────────────────────────────── */
+.move-counter {
+  font-family: 'Oxanium', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.move-counter-num {
+  font-weight: 700;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── New game button ────────────────────────────────────── */
@@ -594,4 +613,263 @@
   color: var(--draw);
   background: var(--draw-soft);
   border: 1px solid rgba(240, 180, 41, 0.28);
+}
+
+/* -- Auth screen -- */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { display: flex; flex-direction: column; gap: 14px; width: min(360px, 100%); padding: 28px; border-radius: 16px; background: var(--panel, #14161c); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.auth-title { margin: 0; font-size: 1.6rem; text-align: center; letter-spacing: .06em; }
+.auth-subtitle { margin: 0; text-align: center; opacity: .7; font-size: .9rem; }
+.auth-confirm-msg { margin: 4px 0; text-align: center; font-size: .9rem; line-height: 1.6; opacity: .85; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; }
+.auth-field label { font-size: .8rem; opacity: .8; }
+.auth-input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: inherit; font: inherit; }
+.auth-input:focus { outline: 2px solid #6ea8fe; outline-offset: 1px; }
+.auth-error { margin: 0; color: #ff8f8f; font-size: .85rem; }
+.auth-submit { padding: 12px; border: none; border-radius: 8px; background: linear-gradient(135deg, #6ea8fe, #8f7bff); color: #0b0d12; font-weight: 600; cursor: pointer; }
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+.auth-toggle { border: none; background: none; color: #9db4ff; cursor: pointer; font-size: .85rem; text-decoration: underline; padding: 0; }
+
+/* -- Account bar -- */
+/* Grid item spanning both columns; keeps long emails from creating an
+   implicit grid track that widens the page past the viewport. */
+.account-bar { grid-area: account; display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 100%; min-width: 0; margin: 0; }
+.account-email { opacity: .75; font-size: .85rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.signout-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: inherit; font: inherit; font-size: .8rem; cursor: pointer; }
+.signout-btn:focus-visible { outline: 2px solid #6ea8fe; outline-offset: 2px; }
+
+/* ── Mobile fit ────────────────────────────────────────────
+   Fixed 112px cells + card padding overflow sub-520px viewports;
+   shrink the board to 88px cells (still well above the 44px tap
+   target minimum) and tighten the shell padding. Grid lines use
+   percentage stops, so they follow the smaller cells. */
+@media (max-width: 520px) {
+  body { padding-left: .75rem; padding-right: .75rem; }
+  .board-wrap { padding: 1rem; }
+  .board { grid-template-columns: repeat(3, 88px); grid-template-rows: repeat(3, 88px); }
+  .cell { width: 88px; height: 88px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MODE SELECTOR
+   Full-viewport centered card, reusing auth-wrap/auth-card
+   visual tokens. Two large tap-target buttons, one per mode.
+   ═══════════════════════════════════════════════════════════ */
+.mode-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(400px, 100%);
+  padding: 32px 28px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-mid);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-mid);
+  background: var(--surface-2);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  font-family: 'Oxanium', system-ui, sans-serif;
+  text-align: center;
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+}
+
+.mode-btn:active { transform: translateY(0) scale(0.98); }
+
+.mode-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mode-btn-two { border-color: rgba(255, 45, 120, 0.25); }
+.mode-btn-two:hover { border-color: rgba(255, 45, 120, 0.5); background: var(--x-soft); }
+
+.mode-btn-ai { border-color: rgba(0, 232, 255, 0.2); }
+.mode-btn-ai:hover { border-color: rgba(0, 232, 255, 0.45); background: var(--o-soft); }
+
+.mode-btn-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.mode-vs {
+  color: var(--text-3);
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+.mode-ai-label {
+  color: var(--o);
+  filter: drop-shadow(0 0 10px var(--o-glow));
+}
+
+.mode-btn-label {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+
+.mode-btn-sub {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+/* ── AI thinking pulse on the turn-pill dot ─────────────── */
+.turn-pill .thinking-dot {
+  animation: thinking-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes thinking-pulse {
+  from { opacity: 1; box-shadow: 0 0 4px var(--o); }
+  to   { opacity: 0.3; box-shadow: 0 0 12px var(--o); }
+}
+
+/* ── Game controls row (New game + Change mode) ─────────── */
+.game-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mode-change-btn {
+  padding: 0.65rem 1.4rem;
+  font-family: 'Oxanium', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  text-transform: uppercase;
+}
+
+.mode-change-btn:hover {
+  color: var(--text-2);
+  border-color: var(--border-mid);
+  background: var(--surface);
+}
+
+.mode-change-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Online mode button variant ─────────────────────────── */
+.mode-btn-online { border-color: rgba(124, 58, 237, 0.25); }
+.mode-btn-online:hover {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: var(--accent-soft);
+}
+
+.mode-online-label {
+  color: var(--accent);
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: 1.9rem;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.6));
+}
+
+/* ── Matchmaking waiting card ────────────────────────────── */
+.matchmaking-card {
+  align-items: center;
+  text-align: center;
+}
+
+.matchmaking-spinner {
+  margin: 8px 0 4px;
+}
+
+.spinner-ring {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--border-mid);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.matchmaking-status {
+  font-family: 'Oxanium', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.03em;
+  margin: 4px 0 0;
+}
+
+.matchmaking-hint {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  margin: 0 0 4px;
+}
+
+.matchmaking-cancel {
+  align-self: center;
+  margin-top: 4px;
+}
+
+/* ── Online game role badge ──────────────────────────────── */
+.online-role-badge {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* ── Matchmaking timeout state ──────────────────────────────
+   Shown when no opponent was found within 60 seconds.
+   Reuses .game-controls layout for the Retry / Game Menu row.
+   ─────────────────────────────────────────────────────────── */
+.matchmaking-timeout-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+  opacity: 0.6;
+  margin: 4px 0;
+}
+
+.matchmaking-timeout-text {
+  color: var(--draw);
+}
+
+.matchmaking-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
 }

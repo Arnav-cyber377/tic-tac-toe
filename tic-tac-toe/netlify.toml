@@ -1,7 +1,20 @@
+﻿# Netlify configuration for Tic-Tac-Toe (Vite + React + Supabase)
+#
+# The frontend calls Supabase directly - no Netlify Functions are needed.
+# VITE_ variables are inlined by Vite at build time (safe to expose: these
+# are the public anon key and project URL, not service-role credentials).
+
 [build]
-  command = "npm install && npm run build"
+  command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  VITE_SUPABASE_URL      = "https://szsivvjdvydektcxetru.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6c2l2dmpkdnlkZWt0Y3hldHJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzEwMzMsImV4cCI6MjExMzM0NzAzM30.DWL1lu-5P6bVAT3QBpAjimDsWaECFi0Im8wS4N1LzWg"
+  NODE_VERSION           = "20"
+
+# SPA redirect: serve index.html for every path so React Router (or direct
+# URL access / page refresh) works correctly on Netlify CDN.
 [[redirects]]
   from   = "/*"
   to     = "/index.html"

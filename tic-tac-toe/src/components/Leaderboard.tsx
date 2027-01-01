@@ -19,17 +19,17 @@ export default function Leaderboard({ entries, error }: Props) {
 
   return (
     <div className="panel">
-      <p className="panel-label">Record</p>
+      <p className="panel-label" id="lb-title">Record</p>
       {error ? (
         <p className="panel-error">Could not load leaderboard</p>
       ) : (
-        <table className="lb-table">
+        <table className="lb-table" aria-labelledby="lb-title">
           <thead>
             <tr>
-              <th style={{ textAlign: 'left' }}>Player</th>
-              <th>W</th>
-              <th>L</th>
-              <th>D</th>
+              <th scope="col" style={{ textAlign: 'left' }}>Player</th>
+              <th scope="col" aria-label="Wins">W</th>
+              <th scope="col" aria-label="Losses">L</th>
+              <th scope="col" aria-label="Draws">D</th>
             </tr>
           </thead>
           <tbody>

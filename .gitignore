@@ -19,3 +19,21 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Netlify CLI cache (contains absolute local paths)
+.netlify/
+
+# Kiro IDE settings
+.kiro/
+
+# Supabase local CLI temp files
+supabase/.temp/
+
+# Test / screenshot artefacts
+*.png
+
+# Dev logs
+vite-dev.log
+
+# skills lock
+skills-lock.json

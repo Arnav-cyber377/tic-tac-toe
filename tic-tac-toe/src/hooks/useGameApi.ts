@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { getLeaderboard, getGames, postGame } from '../api/gameApi'
 import type { LeaderboardEntry, GameResult, Outcome, Move } from '../api/gameApi'
 
@@ -18,9 +18,8 @@ export function useGameApi() {
     }
   }, [])
 
-  useEffect(() => {
-    refresh()
-  }, [refresh])
+  // No automatic mount-time fetch here — App.tsx calls refresh() once the
+  // Supabase session is confirmed, avoiding an AuthSessionMissingError flash.
 
   const saveGame = useCallback(async (outcome: Outcome, moves: Move[]) => {
     try {
@@ -31,5 +30,5 @@ export function useGameApi() {
     }
   }, [refresh])
 
-  return { leaderboard, history, apiError, saveGame }
+  return { leaderboard, history, apiError, saveGame, refresh }
 }
